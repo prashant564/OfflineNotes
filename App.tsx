@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { store } from './src/store/redux/store';
 import { NetworkManager } from './src/services/networkManager';
-import TodoScreen from './src/screens/TodoScreen';
+import MainScreen from './src/screens/MainScreen';
 import { SnackbarProvider } from '@utils/snackbar';
 import { Snackbar } from '@components/common/Snackbar';
 import { WrappedApp } from '@components/common/WrappedApp';
@@ -20,7 +20,7 @@ const App: React.FC = () => {
         <SnackbarProvider>
           <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
           <WrappedApp>
-            <TodoScreen />
+            <MainScreen />
           </WrappedApp>
           <Snackbar />
         </SnackbarProvider>
