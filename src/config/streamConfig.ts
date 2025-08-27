@@ -1,49 +1,13 @@
-// Stream.io Configuration
-// Replace these values with your actual Stream.io credentials
-export const STREAM_CONFIG = {
-  API_KEY: 'xknryfxrsvvn',
-  API_SECRET:
-    'y9bxhjyd5htrduz3gb4pcqj7y5ug6jcwr2vnvsdzfw4q87xhsjnpqx5kdtrme3k2',
-
-  // Optional: Custom server URL if you're using a custom Stream.io server
-  // SERVER_URL: 'https://your-custom-stream-server.com',
-
-  // Call settings
-  DEFAULT_CALL_TYPE: 'audio_room' as const,
-  CALL_TIMEOUT: 30000, // 30 seconds
-
-  // User settings
-  DEFAULT_USERS: [
-    { id: 'user1', name: 'User 1' },
-    { id: 'user2', name: 'User 2' },
-    { id: 'user3', name: 'User 3' },
-  ],
+// Stream.io configuration for video calling
+export const streamConfig = {
+  apiKey: 'mmhfdzb5evj2', // Replace with your actual Stream API key
+  user: {
+    id: 'Small_Sleep',
+    name: 'Prashant Dixit',
+    image: 'https://bitbns.com/assets/img/logos/bitbns.svg',
+  },
+  token:
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3Byb250by5nZXRzdHJlYW0uaW8iLCJzdWIiOiJ1c2VyL1NtYWxsX1NsZWVwIiwidXNlcl9pZCI6IlNtYWxsX1NsZWVwIiwidmFsaWRpdHlfaW5fc2Vjb25kcyI6NjA0ODAwLCJpYXQiOjE3NTU5NTc1NTgsImV4cCI6MTc1NjU2MjM1OH0.YPszBqe3C7op8vsqF9ap_AkHKzjjMZEyuRYyNpN12NM', // Replace with your actual user token
 };
 
-// Helper function to validate configuration
-export const validateStreamConfig = (): boolean => {
-  if (
-    !STREAM_CONFIG.API_KEY ||
-    STREAM_CONFIG.API_KEY === 'YOUR_STREAM_API_KEY'
-  ) {
-    console.error('❌ Stream.io API Key not configured!');
-    console.error(
-      'Please update src/config/streamConfig.ts with your actual API key',
-    );
-    return false;
-  }
-
-  if (
-    !STREAM_CONFIG.API_SECRET ||
-    STREAM_CONFIG.API_SECRET === 'YOUR_STREAM_API_SECRET'
-  ) {
-    console.error('❌ Stream.io API Secret not configured!');
-    console.error(
-      'Please update src/config/streamConfig.ts with your actual API secret',
-    );
-    return false;
-  }
-
-  console.log('✅ Stream.io configuration validated successfully');
-  return true;
-};
+export const callId = 'scDkD1EmsKUKzaDo6Lnpl'; // Default call ID for testing

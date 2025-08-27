@@ -1,5 +1,5 @@
 import { Call, StreamVideoClient } from '@stream-io/video-react-native-sdk';
-import { STREAM_CONFIG } from '../config/streamConfig';
+import { streamConfig } from '../config/streamConfig';
 import CryptoJS from 'crypto-js';
 
 export interface StreamUser {
@@ -53,8 +53,8 @@ class StreamService {
       }
 
       // Validate Stream configuration
-      if (!STREAM_CONFIG.API_KEY || !STREAM_CONFIG.API_SECRET) {
-        throw new Error('Stream.io configuration is missing API key or secret');
+      if (!streamConfig.apiKey || !streamConfig.token) {
+        throw new Error('Stream.io configuration is missing API key or token');
       }
 
       // Check if we already have a client for this user
@@ -77,7 +77,7 @@ class StreamService {
       const token = this.generateUserToken(user.id);
 
       console.log('Initializing Stream client with:', {
-        apiKey: STREAM_CONFIG.API_KEY,
+        apiKey: streamConfig.apiKey,
         userId: user.id,
         userName: user.name,
         hasToken: !!token,
@@ -86,10 +86,10 @@ class StreamService {
       });
 
       this.client = new StreamVideoClient({
-        apiKey: STREAM_CONFIG.API_KEY,
+        apiKey: streamConfig.apiKey,
         user: {
           id: user.id,
-          name: user.name,
+          name: user.id,
           image: user.image,
         },
         token,
@@ -121,8 +121,8 @@ class StreamService {
   // Generate proper JWT token for Stream.io using crypto-js
   private generateUserToken(userId: string): string {
     try {
-      if (!STREAM_CONFIG.API_SECRET) {
-        throw new Error('Stream.io API secret is not configured.');
+      if (!streamConfig.token) {
+        throw new Error('Stream.io API token is not configured.');
       }
 
       // JWT Header
@@ -153,10 +153,7 @@ class StreamService {
       const unsignedToken = `${encodedHeader}.${encodedPayload}`;
 
       // Sign the token with HMAC SHA256
-      const signature = CryptoJS.HmacSHA256(
-        unsignedToken,
-        STREAM_CONFIG.API_SECRET,
-      );
+      const signature = CryptoJS.HmacSHA256(unsignedToken, streamConfig.token);
       const encodedSignature = this.base64UrlEncode(
         signature.toString(CryptoJS.enc.Base64),
       );

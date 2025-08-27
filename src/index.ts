@@ -14,4 +14,4 @@ export * from './hooks';
 export * from './store';
 
 // Types
-export * from './types';
+export * from './typings';

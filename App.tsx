@@ -1,32 +1,32 @@
-import React, { useEffect } from 'react';
-import { StatusBar } from 'react-native';
-import { Provider } from 'react-redux';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { store } from './src/store/redux/store';
-import { NetworkManager } from './src/services/networkManager';
-import MainScreen from './src/screens/MainScreen';
-import { SnackbarProvider } from '@utils/snackbar';
-import { Snackbar } from '@components/common/Snackbar';
-import { WrappedApp } from '@components/common/WrappedApp';
+import React, { useState } from 'react';
+import { SafeAreaView, StyleSheet } from 'react-native';
+import { HomeScreen } from './src/screens/HomeScreen';
+import { CallScreen } from './src/screens/CallScreen';
 
-const App: React.FC = () => {
-  useEffect(() => {
-    NetworkManager.initialize();
-  }, []);
+const apiKey = 'mmhfdzb5evj2';
+const token =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3Byb250by5nZXRzdHJlYW0uaW8iLCJzdWIiOiJ1c2VyL1NtYWxsX1NsZWVwIiwidXNlcl9pZCI6IlNtYWxsX1NsZWVwIiwidmFsaWRpdHlfaW5fc2Vjb25kcyI6NjA0ODAwLCJpYXQiOjE3NTU5NTc1NTgsImV4cCI6MTc1NjU2MjM1OH0.YPszBqe3C7op8vsqF9ap_AkHKzjjMZEyuRYyNpN12NM';
+const userId = 'Small_Sleep';
+const callId = 'scDkD1EmsKUKzaDo6Lnpl';
+
+export default function App() {
+  const [activeScreen, setActiveScreen] = useState('home');
+  const goToCallScreen = () => setActiveScreen('call-screen');
+  const goToHomeScreen = () => setActiveScreen('home');
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-      <Provider store={store}>
-        <SnackbarProvider>
-          <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
-          <WrappedApp>
-            <MainScreen />
-          </WrappedApp>
-          <Snackbar />
-        </SnackbarProvider>
-      </Provider>
+    <SafeAreaView style={styles.container}>
+      {activeScreen === 'call-screen' ? (
+        <CallScreen goToHomeScreen={goToHomeScreen} callId={callId} />
+      ) : (
+        <HomeScreen goToCallScreen={goToCallScreen} />
+      )}
     </SafeAreaView>
   );
-};
+}
 
-export default App;
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});
